@@ -205,17 +205,14 @@ document.addEventListener("click",async function(e){
 });
 document.addEventListener("change",function(e){if(e.target.id==="f_type"){S.type=e.target.value;render()}});
 
-/* ===== حط إعدادات Firebase بتاعتك هنا ===== */
 var FIREBASE_CONFIG={
-  apiKey:"PASTE_API_KEY",
-  authDomain:"PASTE_AUTH_DOMAIN",
-  projectId:"PASTE_PROJECT_ID",
-  storageBucket:"PASTE_STORAGE_BUCKET",
-  messagingSenderId:"PASTE_SENDER_ID",
-  appId:"PASTE_APP_ID"
+  apiKey:"AIzaSyB9KQN01TtrtSQyQqi3heswcZAgJy3az3c",
+  authDomain:"shop-1447a.firebaseapp.com",
+  projectId:"shop-1447a",
+  storageBucket:"shop-1447a.firebasestorage.app",
+  messagingSenderId:"1064660102290",
+  appId:"1:1064660102290:web:6474fb18bab6b9817c8a4b"
 };
-/* ========================================== */
-
 var SEED=[["c_samir","سمير خليل"],["c_islam","إسلام عاطف"],["c_ahmed_k","أحمد خليل"],["c_ahmed_s","أحمد شداد"]];
 function showLogin(){
   var o=document.getElementById("lg");if(o)return;
