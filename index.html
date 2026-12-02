@@ -209,3 +209,44 @@ document.addEventListener("change",function(e){if(e.target.id==="f_type"){S.type
 var FIREBASE_CONFIG={
   apiKey:"PASTE_API_KEY",
   authDomain:"PASTE_AUTH_DOMAIN",
+  projectId:"PASTE_PROJECT_ID",
+  storageBucket:"PASTE_STORAGE_BUCKET",
+  messagingSenderId:"PASTE_SENDER_ID",
+  appId:"PASTE_APP_ID"
+};
+/* ========================================== */
+
+var SEED=[["c_samir","سمير خليل"],["c_islam","إسلام عاطف"],["c_ahmed_k","أحمد خليل"],["c_ahmed_s","أحمد شداد"]];
+function showLogin(){
+  var o=document.getElementById("lg");if(o)return;
+  o=document.createElement("div");o.id="lg";o.className="ov";
+  o.innerHTML='<div class="mb"><h3>تسجيل الدخول</h3><label>الإيميل</label><input id="l_em" type="email" autocomplete="username"><label style="margin-top:8px">الباسورد</label><input id="l_pw" type="password" autocomplete="current-password"><button class="btn" id="l_go" style="width:100%">دخول</button></div>';
+  document.body.appendChild(o);
+  function go(){firebase.auth().signInWithEmailAndPassword(document.getElementById("l_em").value.trim(),document.getElementById("l_pw").value).catch(function(){toast("الإيميل أو الباسورد غلط")})}
+  document.getElementById("l_go").onclick=go;
+  document.getElementById("l_pw").onkeydown=function(e){if(e.key==="Enter")go()};
+}
+function hideLogin(){var o=document.getElementById("lg");if(o)o.remove()}
+var started=false;
+function start(fs){
+  if(started)return;started=true;db=fs;
+  var er=function(){toast("مفيش صلاحية أو النت فاصل")};
+  fs.collection("meta").doc("seed").get().then(function(d){
+    if(!d.exists){SEED.forEach(function(c){fs.collection("custs").doc(c[0]).set({name:c[1],phone:"",addr:"",note:"",limit:0,due:"",usual:""})});fs.collection("meta").doc("seed").set({done:true})}
+  }).catch(function(){});
+  ["moves","custs","jobs"].forEach(function(n){
+    fs.collection(n).onSnapshot(function(s){S[n]=s.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});refresh()},er);
+  });
+  render();
+}
+(function(){
+  if(FIREBASE_CONFIG.apiKey.indexOf("PASTE")===0){document.getElementById("app").innerHTML='<div class="card bad">لسه ماحطيتش إعدادات Firebase في أول السكريبت (FIREBASE_CONFIG).</div>';return}
+  firebase.initializeApp(FIREBASE_CONFIG);
+  firebase.auth().onAuthStateChanged(function(u){
+    if(u){hideLogin();start(firebase.firestore())}
+    else{started=false;db=null;render();showLogin()}
+  });
+})();
+</script>
+</body>
+</html>
